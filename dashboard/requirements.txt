@@ -1,0 +1,7 @@
+numpy
+scipy
+sympy
+matplotlib
+pandas
+streamlit>=1.50
+plotly
