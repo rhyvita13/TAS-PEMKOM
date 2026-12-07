@@ -1,0 +1,12 @@
+numpy
+scipy
+sympy
+matplotlib
+pandas
+streamlit>=1.50
+plotly
+jupyter
+nbformat
+nbconvert
+ipykernel
+ipywidgets
