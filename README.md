@@ -7,6 +7,9 @@ Isinya:
 - `notebooks/` berisi 30 Jupyter Notebook, satu untuk setiap bab. Semuanya sudah dijalankan, jadi output dan grafiknya bisa dilihat langsung tanpa menjalankan ulang.
 - `dashboard/` berisi aplikasi web interaktif **SMART CALCULUS WITH PYTHON** (Streamlit).
 
+**Dashboard online:** https://pemkom-rahayuravita-202024001.risenx.my.id/
+**Panduan penggunaan bergambar:** [PANDUAN.md](PANDUAN.md)
+
 ## Struktur folder
 
 ```
@@ -60,11 +63,11 @@ Browser akan terbuka di `http://localhost:8501`. Tekan `Ctrl+C` di terminal untu
 
 ### Cara menggunakan
 
-1. Pilih **kelompok menu** di sidebar kiri, lalu pilih **halaman**.
+1. Klik nama halaman di sidebar kiri (dikelompokkan per grup), atau klik tautan pada kartu di Beranda.
 2. Setiap halaman mencantumkan rujukan bab (mis. *Rujukan: Bab 4*).
 3. Ketik fungsi dengan sintaks Python/SymPy:
    - pangkat memakai `**`, misalnya `x**2 - 3*x + 1`
-   - perkalian harus ditulis, jadi `2*x`, bukan `2x`
+   - tulis perkalian secara eksplisit, misalnya `2*x` (bentuk `2x` biasanya terbaca, tetapi `2*x` lebih aman)
    - fungsi yang tersedia antara lain `sin`, `cos`, `tan`, `exp`, `log`, `sqrt`, `abs`, serta konstanta `pi` dan `E`
 4. Gunakan slider untuk mengubah parameter. Grafik dan tabel diperbarui otomatis.
 5. Bila input salah, muncul pesan kesalahan berwarna merah. Perbaiki fungsinya, aplikasi tidak perlu dimulai ulang.
