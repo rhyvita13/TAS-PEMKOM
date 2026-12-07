@@ -1,0 +1,9 @@
+[theme]
+base = "dark"
+primaryColor = "#E8A33D"
+backgroundColor = "#14161A"
+secondaryBackgroundColor = "#1D2026"
+textColor = "#E9E6DF"
+borderColor = "#2E323A"
+baseRadius = "0.5rem"
+showSidebarBorder = true
