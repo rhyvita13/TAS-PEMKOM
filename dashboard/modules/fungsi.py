@@ -54,7 +54,7 @@ def function_explorer():
         ax.legend(); ax.set_ylim(-10, 10); ax.set_title("Komposisi")
         show(fig)
     try:
-        yv = sp.symbols("yv")
+        yv = sp.Symbol("y")
         sol = sp.solve(sp.Eq(yv, expr), x)
         if sol:
             st.write("Invers (kandidat, bergantung pada cabang):")
