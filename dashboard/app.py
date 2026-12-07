@@ -47,24 +47,58 @@ MENU = {
 }
 
 
+import re as _re
+
+PENULIS, NIM = "Rahayu Ravita", "202024001"
+
+
+def _slug(s):
+    return _re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def _wrap(fn):
+    def run():
+        try:
+            fn()
+        except Exception as exc:  # jaring pengaman terakhir
+            st.error(f"Terjadi kesalahan pada halaman ini: {exc}")
+    return run
+
+
+def beranda():
+    st.title("Smart Calculus with Python")
+    st.write("Dasbor pendamping buku *Calculus with Python*: setiap alat "
+             "menghidupkan satu bab, dari limit sampai persamaan diferensial.")
+    st.markdown(f"**{PENULIS}**  \nNIM {NIM}  \nS1 Pendidikan Matematika UKSW, 2026")
+    st.divider()
+    groups = [g for g in MENU if g != "Beranda"]
+    for row in range(0, len(groups), 3):
+        cols = st.columns(3, gap="medium")
+        for col, g in zip(cols, groups[row:row + 3]):
+            with col.container(border=True):
+                st.subheader(g)
+                for n, b, _ in MENU[g]:
+                    st.page_link(PAGES[n], label=f"{n}  ({b})", use_container_width=True)
+
+
+PAGES = {}
+
+
 def main():
     st.set_page_config(page_title="Smart Calculus with Python", layout="wide")
-    st.sidebar.title("SMART CALCULUS WITH PYTHON")
-    group = st.sidebar.selectbox("Menu", list(MENU), key="grp")
-    items = MENU[group]
-    name = st.sidebar.radio("Halaman", [i[0] for i in items], key="pg_" + group)
-    _, bab, fn = next(i for i in items if i[0] == name)
-    if fn is None:
-        st.title("SMART CALCULUS WITH PYTHON")
-        st.write("Dasbor pendamping buku Kalkulus dengan Python. Pilih menu di sidebar.")
-        for g, its in MENU.items():
-            if g != "Beranda":
-                st.markdown(f"**{g}**: " + ", ".join(f"{n} ({b})" for n, b, _ in its))
-        return
-    try:
-        fn()
-    except Exception as exc:  # jaring pengaman terakhir
-        st.error(f"Terjadi kesalahan pada halaman ini: {exc}")
+    nav = {}
+    for g, items in MENU.items():
+        for n, b, fn in items:
+            if fn is None:
+                p = st.Page(beranda, title="Beranda", url_path="beranda", default=True)
+            else:
+                p = st.Page(_wrap(fn), title=n, url_path=_slug(n))
+            PAGES[n] = p
+            nav.setdefault(g, []).append(p)
+    with st.sidebar:
+        st.markdown("**Smart Calculus with Python**")
+        st.caption(f"{PENULIS}  \nNIM {NIM}")
+    st.navigation(nav, position="sidebar", expanded=False).run()
 
 
 main()
