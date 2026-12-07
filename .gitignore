@@ -1,0 +1,21 @@
+# Berkas pribadi / instruksi agent (tidak ikut di-push)
+AGENTS.md
+CLAUDE.md
+Rahayu_Ravitaa.docx
+Rahayu_Ravitaa.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit / editor / OS
+.streamlit/secrets.toml
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+~$*
