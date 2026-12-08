@@ -96,4 +96,4 @@ Aplikasi yang lama tidak dibuka akan "tidur". Pengunjung berikutnya cukup memili
 
 - Beberapa persamaan dan soal latihan tidak terbaca lengkap saat naskah dikonversi dari Word. Bagian tersebut disusun ulang dari konteks dan diberi keterangan di notebook.
 - Angka yang bergantung pada mesin, seperti waktu eksekusi, bisa berbeda dari angka di buku.
-- Buku dan kode ini dikembangkan dengan bantuan kecerdasan buatan (Claude, Anthropic). Penulis memeriksa, memvalidasi, dan bertanggung jawab atas seluruh isi.
+- Buku dan kode ini dikembangkan dengan bantuan kecerdasan buatan. Penulis memeriksa, memvalidasi, dan bertanggung jawab atas seluruh isi.
